@@ -1,0 +1,124 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNAPEC - La noche estrellada</title>
+<style>
+body{font-family:Arial;background:#101c39;color:white;max-width:900px;margin:auto;padding:20px}
+h1,h2{color:#ffda79}
+section{background:#203456;padding:20px;margin:20px 0;border-radius:12px}
+button{background:#ffda79;color:#101c39;border:0;padding:12px;margin:5px;border-radius:8px;font-weight:bold;cursor:pointer}
+img{width:100%;display:block;border-radius:10px}
+.obra{position:relative}
+.punto{position:absolute;border-radius:50%;border:2px solid white;margin:0}
+textarea{width:95%;height:100px;padding:8px}
+p{line-height:1.6}
+a{color:#ffda79}
+</style>
+</head>
+<body>
+
+<h1>UNAPEC</h1>
+<h2>La noche estrellada</h2>
+<p>Objeto de aprendizaje interactivo colaborativo</p>
+<p>Educación Artística | Tecnología Educativa 3.0</p>
+
+<section>
+<h2>Objetivo de aprendizaje</h2>
+<p>Analizar los elementos visuales, históricos y expresivos de la obra La noche estrellada, mediante la exploración interactiva y el trabajo colaborativo.</p>
+</section>
+
+<section>
+<h2>Explora la obra</h2>
+<p>Vincent van Gogh, 1889. Pulsa los números sobre la pintura.</p>
+<div class="obra">
+<img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="La noche estrellada">
+<button class="punto" style="left:47%;top:23%" onclick="mostrar('El cielo presenta líneas curvas que transmiten movimiento y energía.')">1</button>
+<button class="punto" style="left:17%;top:48%" onclick="mostrar('El ciprés oscuro contrasta con la luminosidad del cielo.')">2</button>
+<button class="punto" style="left:70%;top:76%" onclick="mostrar('El pueblo transmite tranquilidad mediante sus formas geométricas.')">3</button>
+<button class="punto" style="left:84%;top:12%" onclick="mostrar('La luna amarilla contrasta con los tonos azules.')">4</button>
+</div>
+<p id="info">Selecciona un punto interactivo.</p>
+</section>
+
+<section>
+<h2>Línea de tiempo interactiva</h2>
+<button onclick="historia('1853: Nace Vincent van Gogh en los Países Bajos.')">1853</button>
+<button onclick="historia('1888: Se instala en Arlés, Francia.')">1888</button>
+<button onclick="historia('1889: Pinta La noche estrellada en Saint-Rémy.')">1889</button>
+<button onclick="historia('1890: Fallece en Francia.')">1890</button>
+<p id="fecha">Selecciona un año.</p>
+</section>
+
+<section>
+<h2>Autoevaluación</h2>
+<form id="quiz">
+<p>1. ¿Quién pintó La noche estrellada?</p>
+<label><input type="radio" name="a" value="1" required> Vincent van Gogh</label><br>
+<label><input type="radio" name="a" value="0"> Pablo Picasso</label>
+
+<p>2. ¿Qué colores predominan?</p>
+<label><input type="radio" name="b" value="1" required> Azul y amarillo</label><br>
+<label><input type="radio" name="b" value="0"> Rojo y verde</label>
+
+<p>3. ¿Qué transmiten las curvas del cielo?</p>
+<label><input type="radio" name="c" value="1" required> Movimiento</label><br>
+<label><input type="radio" name="c" value="0"> Rigidez</label>
+
+<p><button type="submit">Evaluar respuestas</button></p>
+</form>
+<h3 id="resultado"></h3>
+</section>
+
+<section>
+<h2>Actividad colaborativa</h2>
+<p>En equipos, observen la pintura, discutan las emociones que transmite y diseñen un paisaje nocturno propio.</p>
+<p>Escriban una conclusión grupal:</p>
+<textarea id="reflexion" placeholder="Escriban aquí sus ideas..."></textarea>
+<button onclick="guardar()">Guardar reflexión</button>
+<button onclick="copiar()">Copiar para compartir</button>
+<p id="estado"></p>
+</section>
+
+<section>
+<h2>Referencias</h2>
+<p><a href="https://www.moma.org/collection/works/79802">Museo de Arte Moderno (MoMA)</a></p>
+<p><a href="https://www.vangoghmuseum.nl/en">Museo Van Gogh</a></p>
+<p>Imagen de dominio público: Wikimedia Commons.</p>
+</section>
+
+<script>
+function mostrar(t){
+document.getElementById('info').textContent=t;
+}
+function historia(t){
+document.getElementById('fecha').textContent=t;
+}
+document.getElementById('quiz').onsubmit=function(e){
+e.preventDefault();
+let d=new FormData(this);
+let puntos=Number(d.get('a'))+Number(d.get('b'))+Number(d.get('c'));
+document.getElementById('resultado').textContent='Calificación: '+puntos+'/3. '+(puntos===3?'¡Excelente!':'Revisa la obra e inténtalo nuevamente.');
+};
+function guardar(){
+localStorage.setItem('reflexion',document.getElementById('reflexion').value);
+document.getElementById('estado').textContent='Reflexión guardada en este dispositivo.';
+}
+function copiar(){
+navigator.clipboard.writeText(document.getElementById('reflexion').value).then(()=>{
+document.getElementById('estado').textContent='Reflexión copiada. Compártela con tu equipo.';
+}).catch(()=>{
+document.getElementById('estado').textContent='Selecciona y copia el texto manualmente.';
+});
+}
+document.getElementById('reflexion').value=localStorage.getItem('reflexion')||'';
+</script>
+
+<footer>
+<p>UNAPEC | Tecnología Educativa 3.0 | 2026</p>
+</footer>
+</body>
+  </html>
+  
